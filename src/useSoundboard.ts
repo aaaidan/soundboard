@@ -6,8 +6,9 @@ interface AudioSessionNavigator {
 }
 
 /**
- * Decodes every sound up front and exposes a toggle: pressing a sound starts
- * it from the beginning, pressing it while playing stops it.
+ * Decodes every sound up front and exposes a toggle: pressing a sound stops
+ * any other and starts it from the beginning, and pressing it while playing
+ * stops it.
  */
 export function useSoundboard(sounds: Sound[]) {
     const context = useRef<AudioContext>(null);
@@ -44,11 +45,9 @@ export function useSoundboard(sounds: Sound[]) {
         const buffer = buffers.current.get(url);
         if (!audio || !buffer) return;
 
-        const running = sources.current.get(url);
-        if (running) {
-            running.stop();
-            return;
-        }
+        const wasPlaying = sources.current.has(url);
+        sources.current.forEach((source) => source.stop());
+        if (wasPlaying) return;
 
         void audio.resume();
         const source = audio.createBufferSource();
