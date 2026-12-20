@@ -9,7 +9,7 @@ export default defineConfig({
             registerType: "autoUpdate",
             manifestFilename: "manifest.json",
             includeAssets: ["apple-touch-icon.png"],
-            workbox: { globPatterns: ["**/*.{js,css,html,png,wav}"] },
+            workbox: { globPatterns: ["**/*.{js,css,html,png,m4a}"] },
             manifest: {
                 name: "Soundboard",
                 short_name: "Soundboard",

@@ -1,8 +1,8 @@
 import { Soundboard } from "./Soundboard";
-import fireAlarm from "./sounds/fire-alarm.wav";
-import schoolBell from "./sounds/school-bell.wav";
-import airhorn from "./sounds/airhorn.wav";
-import policeSiren from "./sounds/police-siren.wav";
+import fireAlarm from "./sounds/fire-alarm.m4a";
+import schoolBell from "./sounds/school-bell.m4a";
+import airhorn from "./sounds/airhorn.m4a";
+import policeSiren from "./sounds/police-siren.m4a";
 
 export interface Sound {
     label: string;
