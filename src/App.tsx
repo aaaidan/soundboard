@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { CSSProperties } from "react";
 import { Splash } from "./Splash";
+import { UpdateBanner } from "./UpdateBanner";
 import { soundboard, sounds } from "./sounds";
 
 export function App() {
@@ -9,15 +10,22 @@ export function App() {
         soundboard.getState,
     );
 
-    if (status !== "ready") {
-        return (
-            <Splash
-                loading={status === "loading"}
-                onStart={() => void soundboard.start()}
-            />
-        );
-    }
+    return (
+        <div className="app">
+            <UpdateBanner />
+            {status === "ready" ? (
+                <Board playing={playing} />
+            ) : (
+                <Splash
+                    loading={status === "loading"}
+                    onStart={() => void soundboard.start()}
+                />
+            )}
+        </div>
+    );
+}
 
+function Board({ playing }: { playing: ReadonlySet<string> }) {
     return (
         <main className="grid">
             {sounds.map(({ label, url, color }) => (

@@ -22,7 +22,8 @@ body {
     display: grid;
     grid-template: 1fr 1fr / 1fr 1fr;
     gap: 12px;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     padding: max(12px, env(safe-area-inset-top))
         max(12px, env(safe-area-inset-right))
         max(12px, env(safe-area-inset-bottom))
@@ -50,9 +51,26 @@ body {
     border-color: #fff;
 }
 
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.update {
+    flex: none;
+    padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
+    border: 0;
+    background: #fff;
+    color: #111;
+    font: inherit;
+    font-weight: 700;
+    touch-action: manipulation;
+}
+
 .splash {
     display: grid;
-    height: 100%;
+    flex: 1;
     place-items: center;
 }
 
