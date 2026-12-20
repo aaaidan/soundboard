@@ -1,8 +1,8 @@
 import { Soundboard } from "./Soundboard";
-import alarm from "./sounds/alarm.wav";
-import bell from "./sounds/bell.wav";
-import horn from "./sounds/horn.wav";
-import siren from "./sounds/siren.wav";
+import fireAlarm from "./sounds/fire-alarm.wav";
+import schoolBell from "./sounds/school-bell.wav";
+import airhorn from "./sounds/airhorn.wav";
+import policeSiren from "./sounds/police-siren.wav";
 
 export interface Sound {
     label: string;
@@ -11,10 +11,10 @@ export interface Sound {
 }
 
 export const sounds: Sound[] = [
-    { label: "School Bell", url: bell, color: "#e53935" },
-    { label: "Fire Alarm", url: alarm, color: "#1e88e5" },
-    { label: "Police Siren", url: siren, color: "#43a047" },
-    { label: "Air Horn", url: horn, color: "#fb8c00" },
+    { label: "School Bell", url: schoolBell, color: "#e53935" },
+    { label: "Fire Alarm", url: fireAlarm, color: "#1e88e5" },
+    { label: "Police Siren", url: policeSiren, color: "#43a047" },
+    { label: "Air Horn", url: airhorn, color: "#fb8c00" },
 ];
 
 export const soundboard = new Soundboard(sounds.map(({ url }) => url));
