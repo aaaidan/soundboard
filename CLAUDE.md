@@ -21,7 +21,8 @@ as static files to surge.sh (soundboard.surge.sh).
 - `npm run build`: typecheck and build to `dist/`.
 - `npm run deploy`: build and `surge dist publish` (domain comes from
   `public/CNAME`).
-- `npm run encode-sounds`: encode `sounds/*.wav` to `src/sounds/*.m4a`.
+- `npm run encode-sounds`: encode `sounds/*.wav` to `src/sounds/*.m4a`, trimming
+  leading silence and normalising loudness.
 
 ## Structure
 
