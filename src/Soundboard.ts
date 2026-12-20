@@ -16,8 +16,8 @@ export interface SoundboardState {
 
 /**
  * Framework-free audio model. Plays at most one sound at a time, and drops
- * back to `idle` whenever the browser stops the AudioContext (e.g. iOS
- * interrupting it after the app has been in the background).
+ * back to `idle` whenever the browser stops the AudioContext, returning to
+ * `ready` if it starts running again.
  *
  * `start` must be called from a user gesture handler such as `click`. It is
  * also how an interrupted board is resumed. Compatible with React's
@@ -30,7 +30,13 @@ export class Soundboard {
     private readonly listeners = new Set<() => void>();
     private state: SoundboardState = { status: "idle", playing: new Set() };
 
-    constructor(private readonly urls: string[]) {}
+    constructor(private readonly urls: string[]) {
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && this.state.status === "ready") {
+                void this.refresh();
+            }
+        });
+    }
 
     subscribe = (listener: () => void) => {
         this.listeners.add(listener);
@@ -76,6 +82,21 @@ export class Soundboard {
         this.publishPlaying();
     }
 
+    /**
+     * iOS can leave a context reporting `running` with a frozen clock after
+     * the page was hidden. Cycling it through suspended is a workaround that
+     * may revive it.
+     */
+    private async refresh() {
+        this.stopAll();
+        try {
+            await this.context?.suspend();
+            await this.context?.resume();
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     private createContext() {
         // Lets iOS play Web Audio even when the silent switch is on.
         const { audioSession } = navigator as AudioSessionNavigator;
@@ -83,7 +104,12 @@ export class Soundboard {
 
         const context = new AudioContext();
         context.onstatechange = () => {
-            if (context.state === "running") return;
+            if (context.state === "running") {
+                if (this.buffers.size === this.urls.length) {
+                    this.update({ status: "ready" });
+                }
+                return;
+            }
             this.stopAll();
             this.update({ status: "idle" });
         };
