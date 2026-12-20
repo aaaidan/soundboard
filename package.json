@@ -5,7 +5,7 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "dev:lan": "vite --host",
+        "dev:lan": "scripts/dev-lan.sh",
         "build": "tsc && vite build",
         "preview": "vite preview",
         "encode-sounds": "scripts/encode-sounds.sh",
