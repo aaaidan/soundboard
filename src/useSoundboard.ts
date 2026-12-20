@@ -23,6 +23,9 @@ export function useSoundboard(sounds: Sound[]) {
 
         const audio = new AudioContext();
         context.current = audio;
+        // iOS only lets audio start from a completed tap, not from pointerdown.
+        const unlock = () => void audio.resume();
+        window.addEventListener("pointerup", unlock, { once: true });
         let cancelled = false;
         sounds.forEach(async ({ url }) => {
             const response = await fetch(url);
@@ -34,6 +37,7 @@ export function useSoundboard(sounds: Sound[]) {
         const active = sources.current;
         return () => {
             cancelled = true;
+            window.removeEventListener("pointerup", unlock);
             active.forEach((source) => source.stop());
             active.clear();
             void audio.close();
