@@ -85,7 +85,7 @@ export class Soundboard {
     /**
      * iOS can leave a context reporting `running` with a frozen clock after
      * the page was hidden. Cycling it through suspended is a workaround that
-     * may revive it.
+     * seems to revive it, at least on iOS 27.2.1.
      */
     private async refresh() {
         this.stopAll();
