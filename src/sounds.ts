@@ -18,3 +18,6 @@ export const sounds: Sound[] = [
 ];
 
 export const soundboard = new Soundboard(sounds.map(({ url }) => url));
+
+// For debug only
+Object.assign(window, { __soundboard: soundboard });
