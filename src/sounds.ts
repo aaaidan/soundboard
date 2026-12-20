@@ -1,3 +1,4 @@
+import { Soundboard } from "./Soundboard";
 import alarm from "./sounds/alarm.wav";
 import bell from "./sounds/bell.wav";
 import horn from "./sounds/horn.wav";
@@ -15,3 +16,5 @@ export const sounds: Sound[] = [
     { label: "Police Siren", url: siren, color: "#43a047" },
     { label: "Air Horn", url: horn, color: "#fb8c00" },
 ];
+
+export const soundboard = new Soundboard(sounds.map(({ url }) => url));
